@@ -4,143 +4,194 @@ using namespace std;
 int main() {
 
     // ==========================================
-    // LESSON 04: CONSTANTS & OPERATORS
+    // LESSON 05: SELECTION
     // ==========================================
 
 
     // ==========================================
-    // 1. CONSTANTS
+    // 1. IF
     // ==========================================
 
-    const double PI = 3.14159;
-    const int DAYS_IN_WEEK = 7;
+    int age = 20;
 
-    cout << "PI: " << PI << endl;
-    cout << "Days in a week: " << DAYS_IN_WEEK << endl;
-
-    // PI = 3.14; // ERROR
-    // A const variable cannot be changed after initialization.
+    if (age >= 18) {
+        cout << "You are an adult." << endl;
+    }
 
 
     // ==========================================
-    // 2. ARITHMETIC OPERATORS
+    // 2. IF / ELSE
+    // ==========================================
+
+    int number = 7;
+
+    if (number % 2 == 0) {
+        cout << "The number is even." << endl;
+    }
+    else {
+        cout << "The number is odd." << endl;
+    }
+
+
+    // ==========================================
+    // 3. IF / ELSE IF / ELSE
+    // ==========================================
+
+    int score = 75;
+
+    if (score >= 80) {
+        cout << "Grade: A" << endl;
+    }
+    else if (score >= 70) {
+        cout << "Grade: B" << endl;
+    }
+    else if (score >= 60) {
+        cout << "Grade: C" << endl;
+    }
+    else if (score >= 50) {
+        cout << "Grade: D" << endl;
+    }
+    else {
+        cout << "Grade: F" << endl;
+    }
+
+
+    // ==========================================
+    // 4. MULTIPLE CONDITIONS
+    // ==========================================
+
+    int studentAge = 20;
+    bool hasStudentCard = true;
+
+    if (studentAge >= 18 && hasStudentCard) {
+        cout << "Student discount available." << endl;
+    }
+    else {
+        cout << "Student discount unavailable." << endl;
+    }
+
+
+    // ==========================================
+    // 5. NESTED IF
+    // ==========================================
+
+    int userAge = 20;
+    bool hasID = true;
+
+    if (userAge >= 18) {
+
+        cout << "You are old enough." << endl;
+
+        if (hasID) {
+            cout << "ID verified." << endl;
+        }
+        else {
+            cout << "ID required." << endl;
+        }
+
+    }
+    else {
+        cout << "You are under 18." << endl;
+    }
+
+
+    // ==========================================
+    // 6. SWITCH
+    // ==========================================
+
+    int day = 3;
+
+    switch (day) {
+
+        case 1:
+            cout << "Monday" << endl;
+            break;
+
+        case 2:
+            cout << "Tuesday" << endl;
+            break;
+
+        case 3:
+            cout << "Wednesday" << endl;
+            break;
+
+        case 4:
+            cout << "Thursday" << endl;
+            break;
+
+        case 5:
+            cout << "Friday" << endl;
+            break;
+
+        case 6:
+            cout << "Saturday" << endl;
+            break;
+
+        case 7:
+            cout << "Sunday" << endl;
+            break;
+
+        default:
+            cout << "Invalid day." << endl;
+    }
+
+
+    // ==========================================
+    // 7. SWITCH WITH CHAR
+    // ==========================================
+
+    char grade = 'B';
+
+    switch (grade) {
+
+        case 'A':
+            cout << "Excellent!" << endl;
+            break;
+
+        case 'B':
+            cout << "Good!" << endl;
+            break;
+
+        case 'C':
+            cout << "Average." << endl;
+            break;
+
+        case 'D':
+            cout << "Pass." << endl;
+            break;
+
+        case 'F':
+            cout << "Fail." << endl;
+            break;
+
+        default:
+            cout << "Invalid grade." << endl;
+    }
+
+
+    // ==========================================
+    // 8. TERNARY OPERATOR
+    // ==========================================
+
+    int temperature = 30;
+
+    string result = (temperature > 25)
+                    ? "Hot"
+                    : "Not hot";
+
+    cout << result << endl;
+
+
+    // ==========================================
+    // 9. TERNARY WITH NUMBERS
     // ==========================================
 
     int a = 10;
-    int b = 3;
+    int b = 20;
 
-    cout << "Addition: " << a + b << endl;
-    cout << "Subtraction: " << a - b << endl;
-    cout << "Multiplication: " << a * b << endl;
-    cout << "Division: " << a / b << endl;
-    cout << "Remainder: " << a % b << endl;
+    int larger = (a > b) ? a : b;
 
-
-    // ==========================================
-    // 3. INTEGER VS DECIMAL DIVISION
-    // ==========================================
-
-    int x = 10;
-    int y = 3;
-
-    cout << "Integer division: " << x / y << endl;
-
-    double decimalResult = static_cast<double>(x) / y;
-
-    cout << "Decimal division: " << decimalResult << endl;
-
-
-    // ==========================================
-    // 4. ASSIGNMENT OPERATORS
-    // ==========================================
-
-    int number = 10;
-
-    number = 20;
-    cout << "=: " << number << endl;
-
-    number += 5;
-    cout << "+=: " << number << endl;
-
-    number -= 5;
-    cout << "-=: " << number << endl;
-
-    number *= 2;
-    cout << "*=: " << number << endl;
-
-    number /= 2;
-    cout << "/=: " << number << endl;
-
-    number %= 3;
-    cout << "%=: " << number << endl;
-
-
-    // ==========================================
-    // 5. COMPARISON OPERATORS
-    // ==========================================
-
-    int age = 22;
-
-    cout << "age == 22: " << (age == 22) << endl;
-    cout << "age != 18: " << (age != 18) << endl;
-    cout << "age > 18: " << (age > 18) << endl;
-    cout << "age < 30: " << (age < 30) << endl;
-    cout << "age >= 22: " << (age >= 22) << endl;
-    cout << "age <= 22: " << (age <= 22) << endl;
-
-
-    // ==========================================
-    // 6. LOGICAL OPERATORS
-    // ==========================================
-
-    bool hasID = true;
-    bool isAdult = true;
-
-    // AND: both conditions must be true
-    cout << "AND: " << (hasID && isAdult) << endl;
-
-    // OR: at least one condition must be true
-    cout << "OR: " << (hasID || isAdult) << endl;
-
-    // NOT: reverses true/false
-    cout << "NOT: " << (!hasID) << endl;
-
-
-    // ==========================================
-    // 7. INCREMENT AND DECREMENT
-    // ==========================================
-
-    int count = 5;
-
-    count++;
-    cout << "After ++: " << count << endl;
-
-    count--;
-    cout << "After --: " << count << endl;
-
-
-    // ==========================================
-    // 8. PREFIX VS POSTFIX
-    // ==========================================
-
-    int n = 5;
-
-    cout << "Postfix: " << n++ << endl;
-    cout << "After postfix: " << n << endl;
-
-    cout << "Prefix: " << ++n << endl;
-    cout << "After prefix: " << n << endl;
-
-
-    // ==========================================
-    // 9. OPERATOR PRECEDENCE
-    // ==========================================
-
-    int result1 = 2 + 3 * 4;
-    int result2 = (2 + 3) * 4;
-
-    cout << "Without parentheses: " << result1 << endl;
-    cout << "With parentheses: " << result2 << endl;
+    cout << "Larger number: " << larger << endl;
 
 
     return 0;
