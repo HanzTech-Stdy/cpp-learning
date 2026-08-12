@@ -4,194 +4,211 @@ using namespace std;
 int main() {
 
     // ==========================================
-    // LESSON 05: SELECTION
+    // LESSON 06: LOOPS
     // ==========================================
 
 
     // ==========================================
-    // 1. IF
+    // 1. FOR LOOP
     // ==========================================
 
-    int age = 20;
+    // Structure:
+    //
+    // for (initialization; condition; update) {
+    //     code
+    // }
 
-    if (age >= 18) {
-        cout << "You are an adult." << endl;
+    for (int i = 1; i <= 5; i++) {
+        cout << "Hello " << i << endl;
     }
 
 
     // ==========================================
-    // 2. IF / ELSE
+    // 2. COUNTING UP
     // ==========================================
 
-    int number = 7;
+    for (int i = 1; i <= 10; i++) {
+        cout << i << " ";
+    }
 
-    if (number % 2 == 0) {
-        cout << "The number is even." << endl;
-    }
-    else {
-        cout << "The number is odd." << endl;
-    }
+    cout << endl;
 
 
     // ==========================================
-    // 3. IF / ELSE IF / ELSE
+    // 3. COUNTING DOWN
     // ==========================================
 
-    int score = 75;
+    for (int i = 10; i >= 1; i--) {
+        cout << i << " ";
+    }
 
-    if (score >= 80) {
-        cout << "Grade: A" << endl;
-    }
-    else if (score >= 70) {
-        cout << "Grade: B" << endl;
-    }
-    else if (score >= 60) {
-        cout << "Grade: C" << endl;
-    }
-    else if (score >= 50) {
-        cout << "Grade: D" << endl;
-    }
-    else {
-        cout << "Grade: F" << endl;
-    }
+    cout << endl;
 
 
     // ==========================================
-    // 4. MULTIPLE CONDITIONS
+    // 4. DIFFERENT INCREMENT VALUES
     // ==========================================
 
-    int studentAge = 20;
-    bool hasStudentCard = true;
-
-    if (studentAge >= 18 && hasStudentCard) {
-        cout << "Student discount available." << endl;
+    for (int i = 0; i <= 20; i += 2) {
+        cout << i << " ";
     }
-    else {
-        cout << "Student discount unavailable." << endl;
+
+    cout << endl;
+
+
+    // ==========================================
+    // 5. WHILE LOOP
+    // ==========================================
+
+    int count = 1;
+
+    while (count <= 5) {
+        cout << "Count: " << count << endl;
+        count++;
     }
 
 
     // ==========================================
-    // 5. NESTED IF
+    // 6. DO-WHILE LOOP
     // ==========================================
 
-    int userAge = 20;
-    bool hasID = true;
+    int number = 1;
 
-    if (userAge >= 18) {
+    do {
+        cout << "Number: " << number << endl;
+        number++;
+    }
+    while (number <= 5);
 
-        cout << "You are old enough." << endl;
 
-        if (hasID) {
-            cout << "ID verified." << endl;
+    // ==========================================
+    // 7. DIFFERENCE BETWEEN WHILE AND DO-WHILE
+    // ==========================================
+
+    int x = 10;
+
+    // The condition is false immediately,
+    // so this loop runs ZERO times.
+
+    while (x < 5) {
+        cout << "While loop" << endl;
+    }
+
+
+    // The condition is false,
+    // but the code runs ONCE before checking it.
+
+    do {
+        cout << "Do-while loop runs once." << endl;
+    }
+    while (x < 5);
+
+
+    // ==========================================
+    // 8. SUMMING NUMBERS
+    // ==========================================
+
+    int sum = 0;
+
+    for (int i = 1; i <= 10; i++) {
+        sum += i;
+    }
+
+    cout << "Sum from 1 to 10: " << sum << endl;
+
+
+    // ==========================================
+    // 9. MULTIPLICATION TABLE
+    // ==========================================
+
+    int table = 5;
+
+    for (int i = 1; i <= 10; i++) {
+        cout << table << " x " << i
+             << " = " << table * i << endl;
+    }
+
+
+    // ==========================================
+    // 10. NESTED LOOPS
+    // ==========================================
+
+    for (int row = 1; row <= 3; row++) {
+
+        for (int column = 1; column <= 5; column++) {
+            cout << "* ";
         }
-        else {
-            cout << "ID required." << endl;
+
+        cout << endl;
+    }
+
+
+    // ==========================================
+    // 11. NESTED LOOP WITH NUMBERS
+    // ==========================================
+
+    for (int row = 1; row <= 3; row++) {
+
+        for (int column = 1; column <= 5; column++) {
+            cout << column << " ";
         }
 
-    }
-    else {
-        cout << "You are under 18." << endl;
+        cout << endl;
     }
 
 
     // ==========================================
-    // 6. SWITCH
+    // 12. LOOP THROUGH A RANGE
     // ==========================================
 
-    int day = 3;
+    int start = 1;
+    int end = 20;
 
-    switch (day) {
+    for (int i = start; i <= end; i++) {
 
-        case 1:
-            cout << "Monday" << endl;
-            break;
-
-        case 2:
-            cout << "Tuesday" << endl;
-            break;
-
-        case 3:
-            cout << "Wednesday" << endl;
-            break;
-
-        case 4:
-            cout << "Thursday" << endl;
-            break;
-
-        case 5:
-            cout << "Friday" << endl;
-            break;
-
-        case 6:
-            cout << "Saturday" << endl;
-            break;
-
-        case 7:
-            cout << "Sunday" << endl;
-            break;
-
-        default:
-            cout << "Invalid day." << endl;
+        if (i % 2 == 0) {
+            cout << i << " is even" << endl;
+        }
     }
 
 
     // ==========================================
-    // 7. SWITCH WITH CHAR
+    // 13. INFINITE LOOP
     // ==========================================
 
-    char grade = 'B';
+    /*
+    Be careful with loops where the condition
+    never becomes false.
 
-    switch (grade) {
+    Example:
 
-        case 'A':
-            cout << "Excellent!" << endl;
-            break;
+    int i = 1;
 
-        case 'B':
-            cout << "Good!" << endl;
-            break;
-
-        case 'C':
-            cout << "Average." << endl;
-            break;
-
-        case 'D':
-            cout << "Pass." << endl;
-            break;
-
-        case 'F':
-            cout << "Fail." << endl;
-            break;
-
-        default:
-            cout << "Invalid grade." << endl;
+    while (i <= 5) {
+        cout << i << endl;
+        // i is never increased
     }
 
-
-    // ==========================================
-    // 8. TERNARY OPERATOR
-    // ==========================================
-
-    int temperature = 30;
-
-    string result = (temperature > 25)
-                    ? "Hot"
-                    : "Not hot";
-
-    cout << result << endl;
+    This would continue forever.
+    */
 
 
     // ==========================================
-    // 9. TERNARY WITH NUMBERS
+    // 14. LOOP WITH USER INPUT
     // ==========================================
 
-    int a = 10;
-    int b = 20;
+    int input;
 
-    int larger = (a > b) ? a : b;
+    cout << "Enter a number from 1 to 5: ";
+    cin >> input;
 
-    cout << "Larger number: " << larger << endl;
+    while (input < 1 || input > 5) {
+
+        cout << "Invalid number. Try again: ";
+        cin >> input;
+    }
+
+    cout << "You entered: " << input << endl;
 
 
     return 0;
