@@ -1,121 +1,146 @@
 #include <iostream>
-#include <string>
 using namespace std;
 
 int main() {
 
     // ==========================================
-    // LESSON 03: DATA TYPES & VARIABLES
+    // LESSON 04: CONSTANTS & OPERATORS
     // ==========================================
 
-    // ----- INTEGER -----
-    int age = 22;
-    int number = 100;
 
-    cout << "Age: " << age << endl;
-    cout << "Number: " << number << endl;
+    // ==========================================
+    // 1. CONSTANTS
+    // ==========================================
 
+    const double PI = 3.14159;
+    const int DAYS_IN_WEEK = 7;
 
-    // ----- FLOAT -----
-    float temperature = 36.5f;
+    cout << "PI: " << PI << endl;
+    cout << "Days in a week: " << DAYS_IN_WEEK << endl;
 
-    cout << "Temperature: " << temperature << endl;
-
-
-    // ----- DOUBLE -----
-    double pi = 3.1415926535;
-
-    cout << "Pi: " << pi << endl;
+    // PI = 3.14; // ERROR
+    // A const variable cannot be changed after initialization.
 
 
-    // ----- CHARACTER -----
-    char grade = 'A';
-
-    cout << "Grade: " << grade << endl;
-
-
-    // ----- BOOLEAN -----
-    bool isStudent = true;
-
-    cout << "Is student: " << isStudent << endl;
-
-    // bool normally displays:
-    // true  -> 1
-    // false -> 0
-
-
-    // ----- STRING -----
-    string name = "Muhammad";
-
-    cout << "Name: " << name << endl;
-
-
-    // ----- VARIABLE DECLARATION -----
-
-    int x;          // Declaration
-    x = 50;         // Assignment
-
-    cout << "X: " << x << endl;
-
-
-    // ----- VARIABLE INITIALIZATION -----
+    // ==========================================
+    // 2. ARITHMETIC OPERATORS
+    // ==========================================
 
     int a = 10;
-    int b(20);
-    int c{30};
+    int b = 3;
 
-    cout << a << endl;
-    cout << b << endl;
-    cout << c << endl;
-
-
-    // ----- CHANGING A VARIABLE -----
-
-    int score = 50;
-
-    cout << "Original score: " << score << endl;
-
-    score = 80;
-
-    cout << "New score: " << score << endl;
+    cout << "Addition: " << a + b << endl;
+    cout << "Subtraction: " << a - b << endl;
+    cout << "Multiplication: " << a * b << endl;
+    cout << "Division: " << a / b << endl;
+    cout << "Remainder: " << a % b << endl;
 
 
-    // ----- MULTIPLE VARIABLES -----
+    // ==========================================
+    // 3. INTEGER VS DECIMAL DIVISION
+    // ==========================================
 
-    int first = 10, second = 20, third = 30;
+    int x = 10;
+    int y = 3;
 
-    cout << first << endl;
-    cout << second << endl;
-    cout << third << endl;
+    cout << "Integer division: " << x / y << endl;
 
+    double decimalResult = static_cast<double>(x) / y;
 
-    // ----- TYPE CONVERSION -----
-
-    int integerNumber = 10;
-    double decimalNumber = 3.5;
-
-    double result = integerNumber + decimalNumber;
-
-    cout << "Result: " << result << endl;
+    cout << "Decimal division: " << decimalResult << endl;
 
 
-    // ----- EXPLICIT TYPE CASTING -----
+    // ==========================================
+    // 4. ASSIGNMENT OPERATORS
+    // ==========================================
 
-    double price = 19.99;
+    int number = 10;
 
-    int wholePrice = static_cast<int>(price);
+    number = 20;
+    cout << "=: " << number << endl;
 
-    cout << "Original price: " << price << endl;
-    cout << "Converted price: " << wholePrice << endl;
+    number += 5;
+    cout << "+=: " << number << endl;
+
+    number -= 5;
+    cout << "-=: " << number << endl;
+
+    number *= 2;
+    cout << "*=: " << number << endl;
+
+    number /= 2;
+    cout << "/=: " << number << endl;
+
+    number %= 3;
+    cout << "%=: " << number << endl;
 
 
-    // ----- CHECK SIZE OF DATA TYPES -----
+    // ==========================================
+    // 5. COMPARISON OPERATORS
+    // ==========================================
 
-    cout << "Size of int: " << sizeof(int) << " bytes" << endl;
-    cout << "Size of float: " << sizeof(float) << " bytes" << endl;
-    cout << "Size of double: " << sizeof(double) << " bytes" << endl;
-    cout << "Size of char: " << sizeof(char) << " byte" << endl;
-    cout << "Size of bool: " << sizeof(bool) << " byte" << endl;
+    int age = 22;
+
+    cout << "age == 22: " << (age == 22) << endl;
+    cout << "age != 18: " << (age != 18) << endl;
+    cout << "age > 18: " << (age > 18) << endl;
+    cout << "age < 30: " << (age < 30) << endl;
+    cout << "age >= 22: " << (age >= 22) << endl;
+    cout << "age <= 22: " << (age <= 22) << endl;
+
+
+    // ==========================================
+    // 6. LOGICAL OPERATORS
+    // ==========================================
+
+    bool hasID = true;
+    bool isAdult = true;
+
+    // AND: both conditions must be true
+    cout << "AND: " << (hasID && isAdult) << endl;
+
+    // OR: at least one condition must be true
+    cout << "OR: " << (hasID || isAdult) << endl;
+
+    // NOT: reverses true/false
+    cout << "NOT: " << (!hasID) << endl;
+
+
+    // ==========================================
+    // 7. INCREMENT AND DECREMENT
+    // ==========================================
+
+    int count = 5;
+
+    count++;
+    cout << "After ++: " << count << endl;
+
+    count--;
+    cout << "After --: " << count << endl;
+
+
+    // ==========================================
+    // 8. PREFIX VS POSTFIX
+    // ==========================================
+
+    int n = 5;
+
+    cout << "Postfix: " << n++ << endl;
+    cout << "After postfix: " << n << endl;
+
+    cout << "Prefix: " << ++n << endl;
+    cout << "After prefix: " << n << endl;
+
+
+    // ==========================================
+    // 9. OPERATOR PRECEDENCE
+    // ==========================================
+
+    int result1 = 2 + 3 * 4;
+    int result2 = (2 + 3) * 4;
+
+    cout << "Without parentheses: " << result1 << endl;
+    cout << "With parentheses: " << result2 << endl;
 
 
     return 0;
